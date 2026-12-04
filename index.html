@@ -2375,7 +2375,9 @@ _W.setup_model_rpc({"rpc_namespace":"_W.Membership.RPC","model_namespace":"_W.Me
             });
         }, {
             rootMargin: '-5% 0px -5% 0px',
-            threshold: 0.08
+            // Tall sections (such as the single-column mobile shop) may never
+            // fit 8% of their height on screen. Reveal on entry at any size.
+            threshold: 0
         });
 
         revealSections.forEach(section => revealObserver.observe(section));
